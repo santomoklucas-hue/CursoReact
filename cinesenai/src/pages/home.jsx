@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard"; //.. -> Subi uma pasta
+import { api } from "../services/api";
+
+// Usestate -> Controlar o estado (o que acontece se os valores mudarem?)
+
+//USEEFFECT -> Controlar o ciclo de vida do componente (o que acontece quando o componente é montado, atualizado ou desmontado?)
+
+// Quando a página abrir (nascer/carregar) - tem que trazer os filmes do backend (API) e mostrar na tela. Para isso, vamos usar o useEffect para fazer a requisição e o useState para armazenar os filmes recebidos.
 
 //tratar a informação recebida
 const GENERO_LABELS = {
@@ -24,18 +31,41 @@ const GENERO_LABELS = {
 
 export const Home = () => {
 
+ // 3 variaveis no estado para controlar a busca, o gênero selecionado e o índice do filme em destaque.
+  const [filmes, setFilmes] = useState ([]);
+
+  const carregarFilmes = async () => {
+    setLoading (true);
+    setErro('');
+
+    //try (tentar) / Catch (Pegar)
+    try {
+      const data = await api.filmes.listar();
+      setFilmes(data)
+
+    } catch (err) {
+    setErro('Erro ao carregar catálogo de filmes.')
+    }
+  };
+
+// Ao carregar a pagina carregueos filmes
+//Função (Diz o que fazer)
+// Array de Dependencias
+  useEffect(() => {
+    carregarFilmes();
+  }, []); //[]-> para fazer apenas uma vez a requisição
+
+// loading, erro
+const [loading, setLoading] = useState(true);
+const [erro, setErro] = useState('');
+
+
+
   const [search, setSearch] = useState ("");
   const [selectedGenre, setSelectedGenre] = useState ("");
   const [activeIndex, setActiveIndex] = useState (0);
 
-  const [filmes, setFilmes] = useState ([]);
 
-  useEffect (() => {
-    fetch ("/api/filmes") //fazem a requisição
-    .then((resposta) => resposta.json())
-    .then((dados) => setFilmes(dados)); 
-
-  }, [])
 
   //[]-> para fazer apenas uma vez a requisição 
 
