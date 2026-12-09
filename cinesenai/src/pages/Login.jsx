@@ -1,16 +1,20 @@
-
-import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
 import { useState} from 'react';
 import { api } from  "../services/api"
 
 export const Login = () => {
-  const [email, setEmail] = useState ("teste@exemplo.com");
+  const [email, setEmail] = useState ("");
   const [senha, setSenha] = useState ("");
 
-  const [erro, setErro] = useState ("")
+  const [erro, setErro] = useState ("");
 
-  const handleSubmit = (e) => {
+  const {login} = useAuth();
+
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     // Evita que a pagina recarregue
     e.preventDefault();
 
@@ -20,10 +24,11 @@ export const Login = () => {
     }
     
     try {
-        api.auth.login(email, senha)
+      const dados = await api.auth.login(email, senha)
+      login(dados)
+      navigate("/")
     } catch (err) {
-      
-
+      setErro(err.message)
     }
 
   }; 
@@ -51,6 +56,8 @@ export const Login = () => {
             />
           </div>
 
+
+          {erro && <p style={{ color: '#f87171', marginBottom: '1rem' }}>{erro}</p>}
           <button type="submit" className="btn btn-primary login-submit-btn">Entrar</button>
         </form>
 

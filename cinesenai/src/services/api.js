@@ -10,7 +10,7 @@ const getAuthHeaders = () => {
 const request = async (url, option = {}) => {
 
     const headers = {
-   ...(option.body instanceof FormData ? {} : { "Content-Type": "apliccation/json"}),
+   ...(option.body instanceof FormData ? {} : { "Content-Type": "application/json"}),
    ...getAuthHeaders(),
    ...option.headers,
     }; 
@@ -20,7 +20,7 @@ const request = async (url, option = {}) => {
     if (response.status === 401 || response.status === 403) {
         if (localStorage.getItem('token')) {
             localStorage.removeItem('token');
-            localStorage.removeitem('user');
+            localStorage.removeItem('user');
 
             window.dispatchEvent(new Event('auth-change'));
         }

@@ -75,6 +75,9 @@ const filmes = [
   { id: 55, titulo: 'Kill Bill: Volume 1', genero: 'ACAO', duracaoMinutos: 111, urlPoster: tmdb('v7TaX8kXMXs5yFFGR41guUDNcnB'), descricao: 'Uma ex-assassina acorda de um coma e busca vingança contra sua antiga equipe.' },
   { id: 56, titulo: 'Batman', genero: 'ACAO', duracaoMinutos: 176, urlPoster: tmdb('74xTEgt7R36Fpooo50r9T25onhq'), descricao: 'Em seu segundo ano combatendo o crime, Batman investiga um serial killer em Gotham.' },
   { id: 57, titulo: 'Tudo em Todo o Lugar ao Mesmo Tempo', genero: 'COMEDIA', duracaoMinutos: 139, urlPoster: tmdb('w3LxiVYdWWRvEVdn5RYq6jIqkb1'), descricao: 'Uma imigrante chinesa precisa conectar-se com versões paralelas de si mesma para salvar o multiverso.' },
+  { id: 58, titulo: 'O Senhor dos Anéis: A Sociedade do Anel', genero: 'ACAO', duracaoMinutos: 178, urlPoster: tmdb('b4XZizlvqQkZNO8cT3VPBYa'), descricao: 'Um jovem hobbit herda um anel maligno e parte em uma jornada para destruí-lo.' },
+  { id: 59, titulo: 'O Senhor dos Anéis: As Duas Torres', genero: 'ACAO', duracaoMinutos: 179, urlPoster: tmdb('5VTN0pR8gcqV3EPUHHfMGnJYN9L'), descricao: 'A sociedade se divide enquanto Frodo e Sam seguem rumo a Mordor guiados por Gollum.' },
+
 ];
 
 const gerarAssentos = (fileiras, porFileira) => {
