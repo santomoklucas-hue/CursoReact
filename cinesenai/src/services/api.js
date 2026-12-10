@@ -110,14 +110,14 @@ export const api = {
   },
   
   reservas: {
-    listarMinhas: () => request("/apo/reservas/minhas"),
+    listarMinhas: () => request("/api/reservas/minhas"),
     cancelar: (id) => request(`/api/reservas/${id}`, { method: "DELETE" }),
 
-    criar: (sessao, assentoIds) =>
+    criar: (sessaoId, assentoIds) =>
         request(
           '/api/reservas',
-          {mehod: "POST",
-            body: JSON.stringify({ sessao, assentoIds })
+          {method: "POST",
+            body: JSON.stringify({ sessaoId, assentoIds })
           }
         )
   

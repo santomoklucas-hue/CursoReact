@@ -3,8 +3,25 @@ import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
 import { api } from "../services/api";
 import { Link } from "react-router-dom";
-import  GENERO_LABELS  from "./DetalheFilme";
 
+
+
+const GENERO_LABELS = {
+  ACAO: "Ação",
+  COMEDIA: "Comédia",
+  DRAMA: "Drama",
+  TERROR: "Terror",
+  ROMANCE: "Romance",
+  FICCAO_CIENTIFICA: "Ficção Científica",
+  ANIMACAO: "Animação",
+  DOCUMENTARIO: "Documentário",
+  SUSPENSE: "Suspense",
+  DORAMA: "Dorama",
+  ESPORTE: "Esporte",
+  CULT: "Cult",
+  AVENTURA: "Aventura",
+  MUSICAL: "Musical",
+};
 
 export const Home = () => {
   const [search, setSeach] = useState("");
@@ -44,7 +61,7 @@ export const Home = () => {
         filme.descricao.toLowerCase().includes(search.toLowerCase()));
 
     const matcheGenre =
-      selectedGenre === "" || filme.genero === setSelectedGenre;
+      selectedGenre === "" || filme.genero === selectedGenre;
 
     return matchesSearch && matcheGenre;
   });
