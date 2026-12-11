@@ -1,6 +1,7 @@
 import "./NavBar.css";
 import { Link, useLocation, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { showToast } from "../context/ToastContext";
 
 export const NavBar = () => {
   const { user, logout } = useAuth();
@@ -10,6 +11,7 @@ export const NavBar = () => {
 
   const sair = () => {
     logout();
+    showToast('Até logo!');
     navigate("/login");
   };
 

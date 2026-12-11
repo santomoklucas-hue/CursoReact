@@ -10,9 +10,13 @@ export const ReservaAssentos = () => {
   const { sessaoId } = useParams();
   const navigate = useNavigate();
 
+  // usestate - criando uma variavel no React.
   const [sessao, setSessao] = useState(null);
   const [assentos, setAssentos] = useState([]);
 
+
+  // função para carregar os dados da sessão e dos assentos
+  // assincrona - realiza ações que podem demorar, como buscar dados de uma API
   const carregar = async () => {
     try {
       setSessao(await api.sessoes.buscarPorId(sessaoId));
@@ -22,6 +26,7 @@ export const ReservaAssentos = () => {
     }
   };
 
+  //useEffect - executa a função carregar quando o componente é montado ou quando sessaoId muda
   useEffect(() => {
     carregar();
   }, [sessaoId]);

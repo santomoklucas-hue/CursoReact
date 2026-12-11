@@ -1,3 +1,4 @@
+import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
@@ -8,31 +9,31 @@ export const Login = () => {
   const [email, setEmail] = useState ("");
   const [senha, setSenha] = useState ("");
 
-  const [erro, setErro] = useState ("");
+const { showToast } = useToast();
 
   const {login} = useAuth();
 
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    // Evita que a pagina recarregue
+   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if(!email || !senha) {
-     setErro("informe o email e a senha!")
-        return;
+      
+     
+    if (!email || !senha) {
+      showToast('Preencha e-mail e senha.', 'error');
+      return;
     }
-    
+
     try {
-      const dados = await api.auth.login(email, senha)
-      login(dados)
-      navigate("/")
+      const dados = await api.auth.login(email, senha);
+      login(dados);
+      showToast(`Bem-vindo, ${dados.nome}!`);
+      navigate('/');
     } catch (err) {
-      setErro(err.message)
+      showToast(err.message, 'error');
     }
-
-  }; 
-
+  };
   return (
     <div className="auth-container">
       <div className="auth-card glass">
@@ -57,7 +58,6 @@ export const Login = () => {
           </div>
 
 
-          {erro && <p style={{ color: '#f87171', marginBottom: '1rem' }}>{erro}</p>}
           <button type="submit" className="btn btn-primary login-submit-btn">Entrar</button>
         </form>
 
