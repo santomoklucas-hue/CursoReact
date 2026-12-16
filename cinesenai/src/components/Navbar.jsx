@@ -1,4 +1,4 @@
-import "./NavBar.css";
+import "./Navbar.css";
 import { Link, useLocation, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
