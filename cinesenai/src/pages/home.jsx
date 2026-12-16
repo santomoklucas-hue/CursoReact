@@ -41,7 +41,7 @@ export const Home = () => {
       setFilmes(data);
     } catch (err) {
       setErro("Erro ao carregar catálogo de filmes.");
-      console.log(err);
+      showToast('Erro ao carregar os filmes.', 'error');
     } finally {
       setLoading(false);
     }

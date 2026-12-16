@@ -1,12 +1,14 @@
 import "./NavBar.css";
 import { Link, useLocation, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { showToast } from "../context/ToastContext";
+import { useToast } from "../context/ToastContext";
 
 export const NavBar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { showToast } = useToast()
   const isActive = (path) => (location.pathname === path ? "active" : "");
 
   const sair = () => {
